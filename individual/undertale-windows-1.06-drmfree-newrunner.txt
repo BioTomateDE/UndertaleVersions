@@ -1,0 +1,27 @@
+[General]
+Name: undertale-windows-1.06-drmfree-newrunner.win
+UndertaleVersionSwitcher Path: Windows/v106-win-drmfree-use108runner.xdelta
+Platform: Windows
+Undertale Version: 1.06
+Extra Info: DRM-free (not on Steam), Uses new 1.08 runner
+CRC32 Hash: c7a3c60b
+MD5 Hash: 627da8a0368392204d2af4b5b15f4f7f
+SHA-1 Hash: a346c82a0626d8cec1c2b0324ee14c17825375cf
+SHA-256 Hash: 1f8520ba4fa312da0aec3c01992c90b903219350ec4ce1d7aa7e7fb5f2647c7e
+BLAKE3 Hash: b9035d8d54f317c3a28070156587acfaef71c32e2539a6d40759fd5c6efc13e7
+
+[Checksums]
+BLAKE2: a052a6c5e77ba24b4d5a3695fec8828271084b209e0c95ead3a6d91fbd1cafcf4121e0a78f6e7aa60d65e03e265f3f1f272d5d4ec9210b26390983306a751a41
+BLAKE3: b9035d8d54f317c3a28070156587acfaef71c32e2539a6d40759fd5c6efc13e7
+CRC32 (zlib/PKZIP): c7a3c60b
+CRC32 (POSIX): 3402903023
+MD5: 627da8a0368392204d2af4b5b15f4f7f
+SHA-1: a346c82a0626d8cec1c2b0324ee14c17825375cf
+SHA-224: 4673bd05e799b1f543b8a9616d0d0ed37deec80b791d54ed00a27f2f
+SHA-256: 1f8520ba4fa312da0aec3c01992c90b903219350ec4ce1d7aa7e7fb5f2647c7e
+SHA-384: 6ac85cddcac25a68bda580da638eb13759ddd75676d81f1456b77b12ab21e6558f2a4055f4d0192ab0dfe822ae712abb
+SHA-512: e4aed7ccb87425cd789a1b4efe89e5097af075acdc03936aaf3bab74f770729cf190489c4a418d5ab47ca0047c6bebb7da90af736e26243ab933924ee48cdddf
+xxHash3: XXH3_0f30e2839a40be39
+xxHash32: bb347207
+xxHash64: 1a1fa8dd0fbba6e3
+xxHash128: 38f1f67b342078b50f30e2839a40be39
