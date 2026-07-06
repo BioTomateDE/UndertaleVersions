@@ -1,9 +1,9 @@
 # Undertale Versions
 This repository contains various checksums for all versions of Undertale data files.
+
 There are 46 different data files for Windows, Mac, Linux, PlayStation, Switch and Xbox for Undertale versions 1.00, 1.001, and 1.01 - 1.13.
 
-## Where is what
-
+## Contents
 In the [`individual`](individual) folder, you can find human-readable text files for each data file containing metadata and checksums.
 
 In the [`checksums`](checksums) folder, you can find files for each hash algorithm containing checksms for every data file.
@@ -19,7 +19,6 @@ The executable file UNDERTALE.exe (called runner) does not store any data about 
 
 This repo contains checksums for data files, which are more interesting than runners.
 Maybe runner checksums can be added in the future.
-
 
 ## Common hash functions
 * CRC32 - [`crc32sums.txt`](checksums/crc32sums.txt)
@@ -48,7 +47,7 @@ Checksums have been computed for the following hashing algorithms:
 
 ## Origin
 These data files came from Space Core's [UndertaleVersionSwitcher](https://github.com/Jacky720/UndertaleVersionSwitcher) xdelta files, huge credit to them. 
-In [`correspondence.txt`](correspondence.txt), you can find the original folders+filenames for the data files listed by this repo.
+In [`correspondence.txt`](correspondence.txt), you can find the original folders + filenames for the data files listed by this repo.
 
 ## Full files?
 These 46 data files are 2.8 GB in total.
