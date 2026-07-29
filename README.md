@@ -1,9 +1,11 @@
 # Undertale Versions
+
 This repository contains various checksums for all versions of Undertale data files.
 
 There are 46 different data files for Windows, Mac, Linux, PlayStation, Switch and Xbox for Undertale versions 1.00, 1.001, and 1.01 - 1.13.
 
 ## Contents
+
 In the [`individual`](individual) folder, you can find human-readable text files for each data file containing metadata and checksums.
 
 In the [`checksums`](checksums) folder, you can find files for each hash algorithm containing checksms for every data file.
@@ -13,6 +15,7 @@ The [`correspondence.txt`](correspondence.txt) file contains a map from data fil
 The [`sizes.txt`](sizes.txt) file specifies the exact file sizes for the data files in bytes.
 
 ## Nomenclature
+
 A data file aka WAD file aka IFF file aka data.win aka game.unx aka game.droid is a binary file that contains game assets for GameMaker games (since GM:S 1).
 
 The executable file UNDERTALE.exe (called runner) does not store any data about Undertale, it is "only" the game engine that loads the adjacent data file and runs the game.
@@ -21,6 +24,7 @@ This repo contains checksums for data files, which are more interesting than run
 Maybe runner checksums can be added in the future.
 
 ## Common hash functions
+
 * CRC32 - [`crc32sums.txt`](checksums/crc32sums.txt)
 * MD5 - [`m5sums.txt`](checksums/md5sums.txt)
 * SHA-1 - [`sha1sums.txt`](checksums/sha1sums.txt)
@@ -28,6 +32,7 @@ Maybe runner checksums can be added in the future.
 * BLAKE3 - [`b3sums.txt`](checksums/b3sums.txt)
 
 ## All hash functions
+
 Checksums have been computed for the following hashing algorithms:
 
 * BLAKE2 - [`b2sums.txt`](checksums/b2sums.txt)
@@ -46,12 +51,14 @@ Checksums have been computed for the following hashing algorithms:
 * xxHash128 - [`xxh128sums.txt`](checksums/xxh128sums.txt)
 
 ## Origin
-These data files came from Space Core's [UndertaleVersionSwitcher](https://github.com/Jacky720/UndertaleVersionSwitcher) xdelta files, huge credit to them. 
+
+These data files came from Space Core's [UndertaleVersionSwitcher](https://github.com/Jacky720/UndertaleVersionSwitcher) xdelta files, huge credit to them.
 In [`correspondence.txt`](correspondence.txt), you can find the original folders + filenames for the data files listed by this repo.
 
 ## Full files?
+
 These 46 data files are 2.8 GB in total.
 They would not fit into this repository. Even if they did, cloning it would take ages, just to download lots of redundant information (since the versions are pretty similar).
 Additionally, entire data files being uploaded publicly would be considered piracy, since they contain the main content of the game.
 
-If you want all of these files for yourself, you can use the [`undertale-xdelta-applier`](undertale-xdelta-applier) script which will generate all data files for you.
+If you want all of these files for yourself, you can use the [`undertale-xdelta-applier.sh`](undertale-xdelta-applier.sh) script which will generate all data files for you.
