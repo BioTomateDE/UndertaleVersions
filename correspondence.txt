@@ -40,7 +40,6 @@ Windows/v105a-win-steam.xdelta  undertale-windows-1.05.win
 Windows/v106-win-drmfree-use108runner.xdelta  undertale-windows-1.06-drmfree-newrunner.win
 Windows/v106-win-steam.xdelta  undertale-windows-1.06.win
 Windows/v108-win-drmfree.xdelta  undertale-windows-1.08-drmfree.win
-Windows/DOES-NOT-EXIST  undertale-windows-1.08.win
 Xbox/v111-xbox.xdelta  undertale-xbox-1.11.win
-Windows/v112-xbox.xdelta  undertale-xbox-1.12.win
-Windows/v113-xbox.xdelta  undertale-xbox-1.13.win
+Xbox/v112-xbox.xdelta  undertale-xbox-1.12.win
+Xbox/v113-xbox.xdelta  undertale-xbox-1.13.win
