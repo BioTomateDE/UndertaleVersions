@@ -54,4 +54,4 @@ These 46 data files are 2.8 GB in total.
 They would not fit into this repository. Even if they did, cloning it would take ages, just to download lots of redundant information (since the versions are pretty similar).
 Additionally, entire data files being uploaded publicly would be considered piracy, since they contain the main content of the game.
 
-If you want all of these files for yourself, you can get a Windows Undertale 1.08 data file and download the UndertaleVersionSwitcher repo. The smartest way to get all versions would be to create a shell or python script which applies all xdelta patches and names the patched file as listed in *correspondence.txt*. If anyone actually does this, feel free to submit a Pull Request for that script!
+If you want all of these files for yourself, you can use the [`undertale-xdelta-applier`](undertale-xdelta-applier) script which will generate all data files for you.
