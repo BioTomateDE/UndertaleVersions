@@ -26,7 +26,7 @@ PlayStation/v104-ps.xdelta  undertale-playstation-1.04.win
 PlayStation/v105-ps.xdelta  undertale-playstation-1.05.win
 PlayStation/v106-ps.xdelta  undertale-playstation-1.06.win
 PlayStation/v107-ps.xdelta  undertale-playstation-1.07.win
-PlayStation/v108-psita.xdelta  undertale-playstation-1.08-psvita.win
+PlayStation/v108-psvita.xdelta  undertale-playstation-1.08-psvita.win
 PlayStation/v108-ps4.xdelta  undertale-playstation-1.08.win
 Switch/v109-switch.xdelta  undertale-switch-1.09.win
 Switch/v110-switch.xdelta  undertale-switch-1.10.win
