@@ -1,9 +1,9 @@
 Linux/v1.001-linux-steam.xdelta  undertale-linux-1.001.win
 Linux/v105a-linux-steam.xdelta  undertale-linux-1.05.win
-Mac/v106-linux-drmfree.xdelta  undertale-linux-1.06-drmfree.win
-Mac/v106-linux-steam.xdelta  undertale-linux-1.06.win
-Mac/v108-linux-drmfree.xdelta  undertale-linux-1.08-drmfree.win
-Mac/v108-linux-steam.xdelta  undertale-linux-1.08.win
+Linux/v106-linux-drmfree.xdelta  undertale-linux-1.06-drmfree.win
+Linux/v106-linux-steam.xdelta  undertale-linux-1.06.win
+Linux/v108-linux-drmfree.xdelta  undertale-linux-1.08-drmfree.win
+Linux/v108-linux-steam.xdelta  undertale-linux-1.08.win
 Mac/v1.00-mac-steam.xdelta  undertale-mac-1.00.win
 Mac/v1.001-mac-steam1.xdelta  undertale-mac-1.001-1.win
 Mac/v1.001-mac-steam2.xdelta  undertale-mac-1.001-2.win
