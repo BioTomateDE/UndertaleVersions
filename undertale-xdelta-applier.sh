@@ -15,9 +15,10 @@ hascommand() {
     command -v "$1" >/dev/null 2>&1
 }
 
-function yes_or_no {
+# Taken from https://stackoverflow.com/a/29436423
+prompt() {
     while true; do
-        read -p "$* [y/n]: " yn
+        read -p "$*[y/n]: " yn
         case $yn in
         [Yy]*) return 0 ;;
         [Nn]*) return 1 ;;
@@ -25,6 +26,21 @@ function yes_or_no {
     done
 }
 
+validate() {
+    cmd=${1}sum
+    if ! hascommand $cmd; then
+        exit 1
+    fi
+    echo "Validating generated data files using $cmd..."
+    if $cmd -c "../$utver/checksums/${cmd}s.txt" | grep -v OK; then
+        # exit codes are inverted because of grep -v
+        echo -e "\033[31mChecksums did not match!\033[0m" >&2
+    else
+        echo "All checksums matched"
+    fi
+}
+
+############ Actual logic here ############
 hascommand git || panic "You need to install git"
 hascommand xdelta3 || panic "You need to install xdelta3"
 
@@ -32,49 +48,55 @@ hascommand xdelta3 || panic "You need to install xdelta3"
 [ -f $1 ] || panic "Provided Undertale data.win path does not exist: $1"
 
 if [ -d UndertaleVersionSwitcher ]; then
-    echo 'Already downloaded UndertaleVersionSwitcher, nice'
+    # Prevent re-cloning if the script was aborted or run again
+    echo 'Using existing UndertaleVersionSwitcher repo'
 else
-    echo 'Cloning UndertaleVersionSwitcher repo, this may take a while...'
+    echo 'Cloning UndertaleVersionSwitcher repo, this may take a while'
+    echo
     git clone 'https://github.com/Jacky720/UndertaleVersionSwitcher'
 fi
 
-if [ -d UndertaleVersions ]; then
-    echo 'Already downloaded UndertaleVersions, nice'
+utver=UndertaleVersions
+if [ -f ./correspondence.txt ]; then
+    # Don't clone the repo again we already are in the cloned repo.
+    echo 'Using this directory as UndertaleVersions repo'
+    utver=.
+elif [ -d UndertaleVersions ]; then
+    echo 'Using existing UndertaleVersions repo'
 else
-    echo 'Cloning UndertaleVersions repo...'
+    # Also support using this script without the repo.
+    echo 'Cloning UndertaleVersions repo'
     git clone 'https://github.com/BioTomateDE/UndertaleVersions'
 fi
 
 echo 'Creating data files...'
+echo
 [ -d $OUT_DIR ] || mkdir $OUT_DIR
 while read line; do
-    # [[ $line =~ "DOES-NOT-EXIST" ]] && continue
     orig_path=$(echo $line | cut -d ' ' -f 1)
     dest_path=$(echo $line | cut -d ' ' -f 2)
-    echo "Creating $dest_path..."
-    xdelta3 -f -ds $1 "./UndertaleVersionSwitcher/Convert To Anything Else/$orig_path" "$OUT_DIR/$dest_path"
-done <UndertaleVersions/correspondence.txt
+    echo -e "\e[1A\e[KCreating $dest_path" # writes on same line
+    xdelta3 -fds $1 "./UndertaleVersionSwitcher/Convert To Anything Else/$orig_path" "$OUT_DIR/$dest_path"
+done <$utver/correspondence.txt
 
+# Also copy the original Windows 1.08 file
 cp "$1" "$OUT_DIR/undertale-windows-1.08.win"
+chmod 644 "$OUT_DIR/undertale-windows-1.08.win"
 
-echo 'Validating generated data files...'
 cd "$OUT_DIR"
-if hascommand b3sum; then
-    b3sum -c ../UndertaleVersions/checksums/b3sums.txt
-elif hascommand sha256sum; then
-    sha256sum -c ../UndertaleVersions/checksums/sha256sums.txt
-elif hascommand sha1sum; then
-    sha1sum -c ../UndertaleVersions/checksums/sha1sums.txt
-elif hascommand md5sum; then
-    md5sum -c ../UndertaleVersions/checksums/md5sums.txt
-else
+validate b3 || validate sha256 || validate sha1 || validate md5 ||
     echo "Warning: Could not validate data files because you don't have any checksum tool installed" >&2
-fi
+cd ..
 
 echo "Done! The generated data files are located in $OUT_DIR."
 
-echo 'Do you want to remove the UndertaleVersionSwitcher and UndertaleVersions directories?'
-if yes_or_no; then
-    rm -rf ../UndertaleVersions
-    rm -rf ../UndertaleVersionSwitcher
+if [ utver == . ]; then
+    echo 'Do you want to remove the UndertaleVersionSwitcher directory?'
+    prompt && rm -rf UndertaleVersionSwitcher
+else
+    echo 'Do you want to remove the UndertaleVersionSwitcher and UndertaleVersions directories?'
+    if prompt; then
+        rm -rf UndertaleVersions
+        rm -rf UndertaleVersionSwitcher
+    fi
 fi

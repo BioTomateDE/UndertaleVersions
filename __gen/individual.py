@@ -1,11 +1,9 @@
 #!/usr/bin/env python
 
-# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
-# If a copy of the MPL was not distributed with this file,
-# You can obtain one at https://mozilla.org/MPL/2.0/.
+# Script made by BioTomateDE @ 2026-07-06
+# Licensed under GPL-3.0-only
 
 import os
-
 
 def read(path: str) -> str:
     with open(path, "r") as file:
@@ -19,22 +17,22 @@ def validate_hash_charset(digest: str):
             raise Exception(f"Bad character {ch!r} in hash digest {digest!r}")
 
 
-def extract(algorithm, extrawurst=False):
-    map = extract_any(os.path.join("checksums", algorithm + "sums.txt"), extrawurst)
+def extract(algorithm, is_cksum=False):
+    map = extract_any(os.path.join("checksums", algorithm + "sums.txt"), is_cksum)
     for digest in map.values():
         validate_hash_charset(digest)
     return map
 
 
-def extract_any(path, cksum_nothing_like_yall=False):
-    hashmap = {}  # heheheh
+def extract_any(path, is_cksum=False):
+    hashmap = {}
     content = read(path)
     for line in content.splitlines():
         line = line.strip()
         if not line:
             continue
         parts = line.split()
-        if cksum_nothing_like_yall:
+        if is_cksum:
             hash, _filesize, filename = parts
         else:
             hash, filename = parts
@@ -59,7 +57,7 @@ def main():
     xxh128sums = extract("xxh128")
 
     orignames = extract_any("correspondence.txt")
-    data_files = set(orignames.keys())
+    data_files = set(b3sums.keys())
 
     os.makedirs("individual", exist_ok=True)
     for filename in data_files:
@@ -122,3 +120,4 @@ xxHash128: {xxh128sums[filename]}
 
 if __name__ == "__main__":
     main()
+
